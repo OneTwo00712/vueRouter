@@ -1,10 +1,29 @@
 <template>
   <nav>
-    <router-link to="/">Home</router-link> |
-    <router-link to="/about">About</router-link>
+    <router-link :to="{ name: 'home' }">Home</router-link> |
+    <router-link :to="{ name: 'about' }">About</router-link> |
+    <router-link :to="{ name: 'jobs' }">Jobs</router-link>
   </nav>
-  <router-view/>
+  <router-view />
+  <button @click="goHome">Go to Home</button>
+  <button @click="goBack">go Back</button>
+  <button @click="goForward">go Forward</button>
 </template>
+<script>
+export default {
+  methods: {
+    goBack() {
+      this.$router.go(-1);
+    },
+    goForward() {
+      this.$router.go(1);
+    },
+    goHome() {
+      this.$router.push({ name: "home" });
+    },
+  },
+};
+</script>
 
 <style>
 #app {
